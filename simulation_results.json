@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-08-08 16:02:48",
+  "baseline_pref1": {
+    "FOPID": {
+      "total_mse": 43.1422,
+      "mse_x": 21.154,
+      "mse_y": 20.2611,
+      "mse_z": 1.7272,
+      "overshoot_pct": 7.09,
+      "rise_time_s": 1.45,
+      "settling_time_s": 10.475,
+      "recovery_time_s": 29.975
+    },
+    "PID": {
+      "total_mse": 43.5564,
+      "mse_x": 21.2682,
+      "mse_y": 20.3762,
+      "mse_z": 1.9121,
+      "overshoot_pct": 15.67,
+      "rise_time_s": 1.475,
+      "settling_time_s": 12.925,
+      "recovery_time_s": 29.975
+    }
+  },
+  "scenarios": {
+    "single_fault": {
+      "FOPID": {
+        "total_mse": 2057726.3191,
+        "mse_x": 197.8419,
+        "mse_y": 20.2611,
+        "mse_z": 2057508.2161,
+        "overshoot_pct": 7.09,
+        "rise_time_s": 1.45,
+        "settling_time_s": 59.975,
+        "recovery_time_s": 29.975
+      },
+      "PID": {
+        "total_mse": 1909327.5989,
+        "mse_x": 248.0499,
+        "mse_y": 20.3762,
+        "mse_z": 1909059.1729,
+        "overshoot_pct": 15.67,
+        "rise_time_s": 1.475,
+        "settling_time_s": 59.975,
+        "recovery_time_s": 29.975
+      }
+    },
+    "degradation": {
+      "FOPID": {
+        "total_mse": 1641.5143,
+        "mse_x": 1619.2865,
+        "mse_y": 20.2611,
+        "mse_z": 1.9667,
+        "overshoot_pct": 7.09,
+        "rise_time_s": 1.45,
+        "settling_time_s": 59.975,
+        "recovery_time_s": 29.975
+      },
+      "PID": {
+        "total_mse": 79.0316,
+        "mse_x": 56.6631,
+        "mse_y": 20.3762,
+        "mse_z": 1.9923,
+        "overshoot_pct": 15.67,
+        "rise_time_s": 1.475,
+        "settling_time_s": 39.4,
+        "recovery_time_s": 13.675
+      }
+    },
+    "wind_gust": {
+      "FOPID": {
+        "total_mse": 43.881,
+        "mse_x": 21.8928,
+        "mse_y": 20.2611,
+        "mse_z": 1.727,
+        "overshoot_pct": 7.09,
+        "rise_time_s": 1.45,
+        "settling_time_s": 10.475,
+        "recovery_time_s": 29.975
+      },
+      "PID": {
+        "total_mse": 44.2964,
+        "mse_x": 22.0078,
+        "mse_y": 20.3762,
+        "mse_z": 1.9124,
+        "overshoot_pct": 15.67,
+        "rise_time_s": 1.475,
+        "settling_time_s": 12.925,
+        "recovery_time_s": 29.975
+      }
+    },
+    "sensor_noise": {
+      "FOPID": {
+        "total_mse": 302766001867878.9,
+        "mse_x": 1101832.3984,
+        "mse_y": 1141378.4708,
+        "mse_z": 302765999624668.0,
+        "overshoot_pct": 340752824.03,
+        "rise_time_s": 0.025,
+        "settling_time_s": 59.975,
+        "recovery_time_s": 29.975
+      },
+      "PID": {
+        "total_mse": 312756264979626.9,
+        "mse_x": 2082265.2483,
+        "mse_y": 937843.5861,
+        "mse_z": 312756261959518.06,
+        "overshoot_pct": 347253567.3,
+        "rise_time_s": 0.025,
+        "settling_time_s": 59.975,
+        "recovery_time_s": 29.975
+      }
+    }
+  },
+  "mimo_fopid_single_fault": {
+    "total_mse": 83604876.9097,
+    "mse_x": 246829.6625,
+    "mse_y": 2028509.9993,
+    "mse_z": 81329537.2479,
+    "overshoot_pct": 3.6,
+    "rise_time_s": 2.15,
+    "settling_time_s": 59.975,
+    "recovery_time_s": 29.975
+  },
+  "optimized_params": [
+    5.0,
+    10.0,
+    15.0,
+    2.0,
+    2.7613729089902055,
+    1.9495784663369178,
+    0.9593055668233985,
+    0.5
+  ]
+}
