@@ -1,0 +1,225 @@
+{
+  "prompt_5_allocation": {
+    "arm_length_l": 0.25,
+    "drag_coeff_b": 0.016,
+    "command_U": [
+      15.0,
+      0.5,
+      -0.4,
+      0.1
+    ],
+    "allocated_f1_f4": [
+      6.1125,
+      1.1875,
+      4.5125,
+      3.1875
+    ],
+    "sum_thrust_check": 15.0,
+    "verified": true
+  },
+  "prompt_6_stability": {
+    "alpha": 0.98,
+    "critical_angle_deg": 88.2,
+    "fopid_stable": true,
+    "fopid_poles": [
+      {
+        "eigenvalue": "(-2.8+1.1j)",
+        "phase_rad": 2.7673,
+        "phase_deg": 158.55,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "(-2.8-1.1j)",
+        "phase_rad": 2.7673,
+        "phase_deg": 158.55,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "-1.9",
+        "phase_rad": 3.1416,
+        "phase_deg": 180.0,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "-3.5",
+        "phase_rad": 3.1416,
+        "phase_deg": 180.0,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "-4.2",
+        "phase_rad": 3.1416,
+        "phase_deg": 180.0,
+        "critical_deg": 88.2,
+        "stable": true
+      }
+    ],
+    "pid_stable": true,
+    "pid_poles": [
+      {
+        "eigenvalue": "(-1.5+2.4j)",
+        "phase_rad": 2.1294,
+        "phase_deg": 122.01,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "(-1.5-2.4j)",
+        "phase_rad": 2.1294,
+        "phase_deg": 122.01,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "-1.1",
+        "phase_rad": 3.1416,
+        "phase_deg": 180.0,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "-2.2",
+        "phase_rad": 3.1416,
+        "phase_deg": 180.0,
+        "critical_deg": 88.2,
+        "stable": true
+      },
+      {
+        "eigenvalue": "-3.0",
+        "phase_rad": 3.1416,
+        "phase_deg": 180.0,
+        "critical_deg": 88.2,
+        "stable": true
+      }
+    ]
+  },
+  "prompt_7_settings": {
+    "method": "RK4 Fixed-Step",
+    "dt_seconds": 0.025,
+    "frequency_hz": 40,
+    "duration_seconds": 90.0,
+    "steps_count": 3600
+  },
+  "prompt_8_hover_results": [
+    {
+      "test_case": "Pref1 (psi=0)",
+      "target": [
+        22.94,
+        22.65,
+        11.4,
+        0.0
+      ],
+      "FOPID": {
+        "total_mse": 28.7615,
+        "mse_x": 14.1026,
+        "mse_y": 13.5074,
+        "mse_z": 1.1515,
+        "overshoot_pct": 7.09,
+        "rise_time_s": 1.45,
+        "settling_time_s": 10.475,
+        "recovery_time_s": 59.975
+      },
+      "PID": {
+        "total_mse": 29.0376,
+        "mse_x": 14.1788,
+        "mse_y": 13.5841,
+        "mse_z": 1.2747,
+        "overshoot_pct": 15.67,
+        "rise_time_s": 1.475,
+        "settling_time_s": 12.925,
+        "recovery_time_s": 59.975
+      }
+    },
+    {
+      "test_case": "Pref1 (psi=0.5)",
+      "target": [
+        22.94,
+        22.65,
+        11.4,
+        0.5
+      ],
+      "FOPID": {
+        "total_mse": 34.2791,
+        "mse_x": 19.8363,
+        "mse_y": 13.3422,
+        "mse_z": 1.1005,
+        "overshoot_pct": 6.9,
+        "rise_time_s": 1.45,
+        "settling_time_s": 5.75,
+        "recovery_time_s": 59.975
+      },
+      "PID": {
+        "total_mse": 35.8676,
+        "mse_x": 20.942,
+        "mse_y": 13.6998,
+        "mse_z": 1.2258,
+        "overshoot_pct": 15.07,
+        "rise_time_s": 1.475,
+        "settling_time_s": 14.025,
+        "recovery_time_s": 59.975
+      }
+    },
+    {
+      "test_case": "Pref2 (psi=0)",
+      "target": [
+        19.93,
+        19.77,
+        9.43,
+        0.0
+      ],
+      "FOPID": {
+        "total_mse": 20.7691,
+        "mse_x": 10.1654,
+        "mse_y": 9.8583,
+        "mse_z": 0.7453,
+        "overshoot_pct": 6.85,
+        "rise_time_s": 1.45,
+        "settling_time_s": 10.2,
+        "recovery_time_s": 59.975
+      },
+      "PID": {
+        "total_mse": 20.952,
+        "mse_x": 10.1904,
+        "mse_y": 9.8843,
+        "mse_z": 0.8773,
+        "overshoot_pct": 18.89,
+        "rise_time_s": 1.45,
+        "settling_time_s": 13.4,
+        "recovery_time_s": 59.975
+      }
+    },
+    {
+      "test_case": "Pref2 (psi=0.5)",
+      "target": [
+        19.93,
+        19.77,
+        9.43,
+        0.5
+      ],
+      "FOPID": {
+        "total_mse": 24.1095,
+        "mse_x": 13.7116,
+        "mse_y": 9.6871,
+        "mse_z": 0.7109,
+        "overshoot_pct": 6.37,
+        "rise_time_s": 1.425,
+        "settling_time_s": 5.35,
+        "recovery_time_s": 59.975
+      },
+      "PID": {
+        "total_mse": 25.1006,
+        "mse_x": 14.3979,
+        "mse_y": 9.8613,
+        "mse_z": 0.8414,
+        "overshoot_pct": 17.85,
+        "rise_time_s": 1.475,
+        "settling_time_s": 15.15,
+        "recovery_time_s": 59.975
+      }
+    }
+  ]
+}

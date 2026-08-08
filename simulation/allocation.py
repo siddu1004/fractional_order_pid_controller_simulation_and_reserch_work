@@ -10,9 +10,9 @@ class ControlAllocation:
     """
     Prompt 5: Plus (+) Configuration Control Allocator & Fault Effectiveness Matrix Gamma.
     l = arm length (0.25 m)
-    b = drag coefficient (1e-5)
+    c_drag = rotor drag-to-thrust ratio (0.016 m)
     """
-    def __init__(self, l=0.25, b=1e-5):
+    def __init__(self, l=0.25, b=0.016):
         self.l = l
         self.b = b
         self.gamma = [1.0, 1.0, 1.0, 1.0] # 1.0 = healthy, 0.0 = dead, 0.5 = 50% degraded
