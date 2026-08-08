@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * FRACTIONAL-ORDER FLIGHT REVIEW - COMPILED CLIENT JAVASCRIPT
+ * FRACTIONAL-ORDER FLIGHT REVIEW - INTERACTIVE CLIENT ENGINE
  * ==========================================================================
  */
 
@@ -40,15 +40,15 @@ class AppController {
     this.lenses = {
       state: {
         labels: ['x', 'y', 'z', 'ẋ', 'ẏ', 'ż', 'φ', 'θ', 'ψ', 'p', 'q', 'r'],
-        caption: '<b>State-space reading.</b> Each node is one of the twelve state variables — position, linear velocity, Euler angles, and body rates. Edges mark where one state\'s dynamics depend on another (e.g. φ feeds ẍ through gravity). This is the reading that carries real mathematical weight for a single vehicle.'
+        caption: "<b>State-space reading.</b> Each node is one of the twelve state variables — position, linear velocity, Euler angles, and body rates. Edges mark where one state's dynamics depend on another (e.g. φ feeds ẍ through gravity)."
       },
       block: {
         labels: ['Pos. ref', 'Position ctrl', 'Velocity loop', 'Attitude ref', 'Attitude ctrl', 'Rate ctrl', 'Allocator', 'Rotor thrusts', 'Quadrotor plant', 'IMU + GPS', 'Estimator', 'Fault detector'],
-        caption: '<b>Block-diagram reading.</b> Same twelve positions, now read as functional stages a signal passes through — from reference, through control layers, to the physical plant, sensed and fed back. Easiest for a reader to grasp at a glance; doesn\'t carry equations on its own.'
+        caption: "<b>Block-diagram reading.</b> Same twelve positions, now read as functional stages a signal passes through — from reference, through control layers, to the physical plant, sensed and fed back."
       },
       graph: {
         labels: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'n11', 'n12'],
-        caption: '<b>Network reading.</b> Nodes are generic states, edges are weighted couplings (inertia, gravity, aerodynamics). Elegant for visualizing which states are strongly linked — but for one drone it doesn\'t add new mathematics beyond the state-space view. It earns its keep for multi-drone, distributed control.'
+        caption: "<b>Network reading.</b> Nodes are generic states, edges are weighted couplings (inertia, gravity, aerodynamics). Elegant for visualizing multi-drone swarm topologies."
       }
     };
 
@@ -100,7 +100,7 @@ class AppController {
 
   /* Scroll Spy */
   initScrollSpy() {
-    const links = Array.from(document.querySelectorAll('nav.toc-sidebar a.toc-link'));
+    const links = Array.from(document.querySelectorAll('#tocNav a'));
     const sections = links
       .map(link => {
         const targetId = link.getAttribute('href')?.substring(1);
@@ -276,6 +276,21 @@ class AppController {
       inp.addEventListener('input', updateSim);
     });
 
+    // Preset buttons
+    document.querySelectorAll('.sim-preset-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const preset = e.currentTarget.getAttribute('data-preset');
+        if (preset === 'hover') {
+          kpInput.value = "15.0"; kiInput.value = "4.5"; kdInput.value = "3.2"; alphaInput.value = "0.95"; faultInput.value = "0.0";
+        } else if (preset === 'degraded') {
+          kpInput.value = "18.0"; kiInput.value = "5.0"; kdInput.value = "4.0"; alphaInput.value = "0.90"; faultInput.value = "0.30";
+        } else if (preset === 'fault') {
+          kpInput.value = "22.0"; kiInput.value = "6.0"; kdInput.value = "5.5"; alphaInput.value = "0.85"; faultInput.value = "0.50";
+        }
+        updateSim();
+      });
+    });
+
     this.renderSimulator();
   }
 
@@ -390,28 +405,42 @@ class AppController {
     ctx.stroke();
   }
 
-  /* Interactive Checklist */
+  /* Interactive Checklist with localStorage Persistence */
   initChecklist() {
     const items = document.querySelectorAll('.checklist-item');
     const progressBar = document.getElementById('checklistBar');
     if (!items.length || !progressBar) return;
 
+    // Load state
+    items.forEach((item, index) => {
+      const checkbox = item.querySelector('.checklist-checkbox');
+      if (checkbox) {
+        const saved = localStorage.getItem(`chk_${index}`);
+        if (saved === 'true') {
+          checkbox.checked = true;
+          item.classList.add('checked');
+        }
+      }
+    });
+
     const updateProgress = () => {
       let checkedCount = 0;
-      items.forEach(item => {
+      items.forEach((item, index) => {
         const checkbox = item.querySelector('.checklist-checkbox');
         if (checkbox && checkbox.checked) {
           checkedCount++;
           item.classList.add('checked');
+          localStorage.setItem(`chk_${index}`, 'true');
         } else {
           item.classList.remove('checked');
+          localStorage.setItem(`chk_${index}`, 'false');
         }
       });
       const pct = (checkedCount / items.length) * 100;
       progressBar.style.width = `${pct}%`;
       const counter = document.getElementById('checklistCounter');
       if (counter) {
-        counter.textContent = `${checkedCount} of ${items.length} tasks completed`;
+        counter.textContent = `${checkedCount} of ${items.length} tasks completed (${Math.round(pct)}%)`;
       }
     };
 
