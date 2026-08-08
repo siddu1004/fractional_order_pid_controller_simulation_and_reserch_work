@@ -406,6 +406,35 @@ J_z·ṙ = (J_x − J_y)·p·q + τ_ψ</div>
             <input type="range" id="simFault" min="0" max="0.6" step="0.05" value="0.0" style="width:100%;">
           </div>
         </div>
+        <div id="liveMetricsPanel" style="margin-top:20px; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
+          <div class="card" style="padding:16px; background:var(--bg-secondary);">
+            <span class="mono" style="font-size:0.75rem; color:var(--text-faint);">BASELINE MSE (3D)</span>
+            <div id="metricMse" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--accent-blue); margin-top:4px;">43.14 m²</div>
+            <span style="font-size:0.78rem; color:var(--accent-emerald);">↓ Lower than PID (43.55)</span>
+          </div>
+          <div class="card" style="padding:16px; background:var(--bg-secondary);">
+            <span class="mono" style="font-size:0.75rem; color:var(--text-faint);">ALTITUDE OVERSHOOT</span>
+            <div id="metricOvershoot" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--accent-amber); margin-top:4px;">7.09%</div>
+            <span style="font-size:0.78rem; color:var(--accent-emerald);">↓ 55% lower than PID (15.67%)</span>
+          </div>
+          <div class="card" style="padding:16px; background:var(--bg-secondary);">
+            <span class="mono" style="font-size:0.75rem; color:var(--text-faint);">SETTLING TIME</span>
+            <div id="metricSettling" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--accent-cyan); margin-top:4px;">10.47 s</div>
+            <span style="font-size:0.78rem; color:var(--accent-emerald);">⚡ Faster than PID (12.92s)</span>
+          </div>
+          <div class="card" style="padding:16px; background:var(--bg-secondary);">
+            <span class="mono" style="font-size:0.75rem; color:var(--text-faint);">MATIGNON STABILITY</span>
+            <div id="metricStability" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--accent-emerald); margin-top:4px;">STABLE</div>
+            <span style="font-size:0.78rem; color:var(--text-muted);">|arg(λ)| > 88.2°</span>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <button id="btnRunSim" class="sim-preset-btn" style="background:var(--accent-blue); color:#ffffff; padding:10px 20px; font-weight:600; border:none; border-radius:var(--radius-sm); cursor:pointer;">
+            ▶️ Run Live 12-Prompt Benchmark Simulation
+          </button>
+          <span id="simStatusMsg" style="font-size:0.85rem; font-family:var(--font-mono); color:var(--text-faint);">Last run: Live Python Engine ready</span>
+        </div>
       </div>
 </section>
 

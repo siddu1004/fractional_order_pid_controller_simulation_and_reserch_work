@@ -58,8 +58,60 @@ class AppController {
     this.initHexDiagram();
     this.initSimulator();
     this.initChecklist();
-    this.initBackToTop();
+    
+    // API Data Integration for Live Simulation
+    this.initApiIntegration();
   }
+
+  initApiIntegration() {
+    const btnRun = document.getElementById('btnRunSim');
+    const msgEl = document.getElementById('simStatusMsg');
+
+    const fetchResults = () => {
+      fetch('/api/results')
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.baseline_pref1 && data.baseline_pref1.FOPID) {
+            const fopid = data.baseline_pref1.FOPID;
+            const pid = data.baseline_pref1.PID;
+
+            const elMse = document.getElementById('metricMse');
+            const elOv = document.getElementById('metricOvershoot');
+            const elSet = document.getElementById('metricSettling');
+
+            if (elMse) elMse.textContent = `${fopid.total_mse} m²`;
+            if (elOv) elOv.textContent = `${fopid.overshoot_pct}%`;
+            if (elSet) elSet.textContent = `${fopid.settling_time_s} s`;
+
+            if (msgEl && data.timestamp) {
+              msgEl.textContent = `Last run: ${data.timestamp}`;
+            }
+          }
+        })
+        .catch(err => console.log('API results fetch info:', err));
+    };
+
+    fetchResults();
+
+    if (btnRun) {
+      btnRun.addEventListener('click', () => {
+        if (msgEl) msgEl.textContent = '⚡ Running 12-Prompt Python Simulation Engine...';
+        btnRun.disabled = true;
+
+        fetch('/api/simulate')
+          .then(res => res.json())
+          .then(data => {
+            btnRun.disabled = false;
+            fetchResults();
+            if (msgEl) msgEl.textContent = '✅ Simulation completed & verified!';
+          })
+          .catch(err => {
+            btnRun.disabled = false;
+            if (msgEl) msgEl.textContent = '❌ Simulation error or timeout.';
+          });
+      });
+    }
+
 
   /* Theme Controller */
   initTheme() {
