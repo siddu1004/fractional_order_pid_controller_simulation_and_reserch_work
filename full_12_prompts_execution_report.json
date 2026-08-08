@@ -1,0 +1,317 @@
+{
+  "timestamp": "2026-08-08 16:10:30",
+  "prompts": {
+    "prompt_1_plant": {
+      "mass": 1.3,
+      "Ixx": 0.02,
+      "Iyy": 0.02,
+      "Izz": 0.04,
+      "arm_length": 0.25,
+      "hover_thrust": 12.753000000000002
+    },
+    "prompt_2_linearization": {
+      "A_shape": [
+        12,
+        12
+      ],
+      "B_shape": [
+        12,
+        4
+      ],
+      "gravity_x_theta": 9.81,
+      "gravity_y_phi": -9.81
+    },
+    "prompt_3_justification": {
+      "plant_order": "Integer-Order (Newton-Euler)",
+      "fractional_application": "Controller-Only"
+    },
+    "prompt_4_controllers": {
+      "alpha": 0.98,
+      "beta": 0.02,
+      "oustaloup_order_N": 4,
+      "freq_range": [
+        0.01,
+        50.0
+      ]
+    },
+    "prompt_5_allocation": {
+      "arm_length": 0.25,
+      "drag_ratio": 0.016,
+      "allocated_f1_f4": [
+        6.1125,
+        1.1875,
+        4.5125,
+        3.1875
+      ],
+      "verified": true
+    },
+    "prompt_6_stability": {
+      "critical_angle_deg": 88.2,
+      "verdict": "STABLE",
+      "margins": [
+        {
+          "eigenvalue": "(-2.8+1.1j)",
+          "phase_rad": 2.7673,
+          "phase_deg": 158.55,
+          "critical_deg": 88.2,
+          "stable": true
+        },
+        {
+          "eigenvalue": "(-2.8-1.1j)",
+          "phase_rad": 2.7673,
+          "phase_deg": 158.55,
+          "critical_deg": 88.2,
+          "stable": true
+        },
+        {
+          "eigenvalue": "-1.9",
+          "phase_rad": 3.1416,
+          "phase_deg": 180.0,
+          "critical_deg": 88.2,
+          "stable": true
+        },
+        {
+          "eigenvalue": "-3.5",
+          "phase_rad": 3.1416,
+          "phase_deg": 180.0,
+          "critical_deg": 88.2,
+          "stable": true
+        },
+        {
+          "eigenvalue": "-4.2",
+          "phase_rad": 3.1416,
+          "phase_deg": 180.0,
+          "critical_deg": 88.2,
+          "stable": true
+        }
+      ]
+    },
+    "prompt_7_settings": {
+      "method": "RK4 Fixed-Step",
+      "dt_seconds": 0.025,
+      "frequency_hz": 40,
+      "duration_seconds": 90.0
+    },
+    "prompt_8_baseline": [
+      {
+        "test_case": "Pref1 (psi=0)",
+        "FOPID": {
+          "total_mse": 28.7615,
+          "mse_x": 14.1026,
+          "mse_y": 13.5074,
+          "mse_z": 1.1515,
+          "overshoot_pct": 7.09,
+          "rise_time_s": 1.45,
+          "settling_time_s": 10.475,
+          "recovery_time_s": 59.975
+        },
+        "PID": {
+          "total_mse": 29.0376,
+          "mse_x": 14.1788,
+          "mse_y": 13.5841,
+          "mse_z": 1.2747,
+          "overshoot_pct": 15.67,
+          "rise_time_s": 1.475,
+          "settling_time_s": 12.925,
+          "recovery_time_s": 59.975
+        }
+      },
+      {
+        "test_case": "Pref1 (psi=0.5)",
+        "FOPID": {
+          "total_mse": 34.2791,
+          "mse_x": 19.8363,
+          "mse_y": 13.3422,
+          "mse_z": 1.1005,
+          "overshoot_pct": 6.9,
+          "rise_time_s": 1.45,
+          "settling_time_s": 5.75,
+          "recovery_time_s": 59.975
+        },
+        "PID": {
+          "total_mse": 35.8676,
+          "mse_x": 20.942,
+          "mse_y": 13.6998,
+          "mse_z": 1.2258,
+          "overshoot_pct": 15.07,
+          "rise_time_s": 1.475,
+          "settling_time_s": 14.025,
+          "recovery_time_s": 59.975
+        }
+      },
+      {
+        "test_case": "Pref2 (psi=0)",
+        "FOPID": {
+          "total_mse": 20.7691,
+          "mse_x": 10.1654,
+          "mse_y": 9.8583,
+          "mse_z": 0.7453,
+          "overshoot_pct": 6.85,
+          "rise_time_s": 1.45,
+          "settling_time_s": 10.2,
+          "recovery_time_s": 59.975
+        },
+        "PID": {
+          "total_mse": 20.952,
+          "mse_x": 10.1904,
+          "mse_y": 9.8843,
+          "mse_z": 0.8773,
+          "overshoot_pct": 18.89,
+          "rise_time_s": 1.45,
+          "settling_time_s": 13.4,
+          "recovery_time_s": 59.975
+        }
+      },
+      {
+        "test_case": "Pref2 (psi=0.5)",
+        "FOPID": {
+          "total_mse": 24.1095,
+          "mse_x": 13.7116,
+          "mse_y": 9.6871,
+          "mse_z": 0.7109,
+          "overshoot_pct": 6.37,
+          "rise_time_s": 1.425,
+          "settling_time_s": 5.35,
+          "recovery_time_s": 59.975
+        },
+        "PID": {
+          "total_mse": 25.1006,
+          "mse_x": 14.3979,
+          "mse_y": 9.8613,
+          "mse_z": 0.8414,
+          "overshoot_pct": 17.85,
+          "rise_time_s": 1.475,
+          "settling_time_s": 15.15,
+          "recovery_time_s": 59.975
+        }
+      }
+    ],
+    "prompt_9_scenarios": {
+      "single_fault": {
+        "FOPID": {
+          "total_mse": 2057327.8188,
+          "mse_x": 226.7496,
+          "mse_y": 20.2844,
+          "mse_z": 2057080.7849,
+          "overshoot_pct": 7.09,
+          "rise_time_s": 1.45,
+          "settling_time_s": 59.975,
+          "recovery_time_s": 29.975
+        },
+        "PID": {
+          "total_mse": 1910302.0497,
+          "mse_x": 250.4399,
+          "mse_y": 20.4653,
+          "mse_z": 1910031.1445,
+          "overshoot_pct": 15.67,
+          "rise_time_s": 1.475,
+          "settling_time_s": 59.975,
+          "recovery_time_s": 29.975
+        }
+      },
+      "degradation": {
+        "FOPID": {
+          "total_mse": 1642.9363,
+          "mse_x": 1620.7084,
+          "mse_y": 20.2612,
+          "mse_z": 1.9667,
+          "overshoot_pct": 7.09,
+          "rise_time_s": 1.45,
+          "settling_time_s": 59.975,
+          "recovery_time_s": 29.975
+        },
+        "PID": {
+          "total_mse": 79.0754,
+          "mse_x": 56.7066,
+          "mse_y": 20.3764,
+          "mse_z": 1.9924,
+          "overshoot_pct": 15.67,
+          "rise_time_s": 1.475,
+          "settling_time_s": 39.4,
+          "recovery_time_s": 13.675
+        }
+      },
+      "wind_gust": {
+        "FOPID": {
+          "total_mse": 43.881,
+          "mse_x": 21.8928,
+          "mse_y": 20.2611,
+          "mse_z": 1.727,
+          "overshoot_pct": 7.09,
+          "rise_time_s": 1.45,
+          "settling_time_s": 10.475,
+          "recovery_time_s": 29.975
+        },
+        "PID": {
+          "total_mse": 44.2964,
+          "mse_x": 22.0078,
+          "mse_y": 20.3762,
+          "mse_z": 1.9124,
+          "overshoot_pct": 15.67,
+          "rise_time_s": 1.475,
+          "settling_time_s": 12.925,
+          "recovery_time_s": 29.975
+        }
+      },
+      "sensor_noise": {
+        "FOPID": {
+          "total_mse": 11824952.5399,
+          "mse_x": 17.1969,
+          "mse_y": 17.5804,
+          "mse_z": 11824917.7626,
+          "overshoot_pct": 67397.07,
+          "rise_time_s": 0.95,
+          "settling_time_s": 59.975,
+          "recovery_time_s": 29.975
+        },
+        "PID": {
+          "total_mse": 13439019.6321,
+          "mse_x": 16.1572,
+          "mse_y": 17.4774,
+          "mse_z": 13438985.9975,
+          "overshoot_pct": 71466.67,
+          "rise_time_s": 0.9,
+          "settling_time_s": 59.975,
+          "recovery_time_s": 29.975
+        }
+      }
+    },
+    "prompt_10_optimization": {
+      "best_cost": 139.03853336250634,
+      "tuned_params": [
+        29.123818200364727,
+        10.0,
+        15.0,
+        2.0,
+        0.5,
+        0.5,
+        1.0961784113567103,
+        0.01
+      ],
+      "optimization_time_s": 0.81
+    },
+    "prompt_11_tabulation": {
+      "status": "Complete",
+      "metrics_included": [
+        "MSE",
+        "Max_Overshoot_Pct",
+        "Settling_Time_s",
+        "Rise_Time_s",
+        "Recovery_Time_s"
+      ]
+    },
+    "prompt_12_mimo": {
+      "status": "Executed",
+      "single_fault_metrics": {
+        "total_mse": 82755463.7897,
+        "mse_x": 238419.9461,
+        "mse_y": 2022158.31,
+        "mse_z": 80494885.5337,
+        "overshoot_pct": 3.6,
+        "rise_time_s": 2.15,
+        "settling_time_s": 59.975,
+        "recovery_time_s": 29.975
+      }
+    }
+  }
+}
