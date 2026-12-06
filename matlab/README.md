@@ -67,7 +67,41 @@ gains, DE tuning on the real closed loop.
   checked directly from closed-loop eigenvalues (`check_stability.m`). Matignon's criterion
   applies to the ideal fractional system, not the implemented one.
 
-## Running
+## Interactive demo (for presentations)
+
+```matlab
+cd matlab
+fopid_demo_app
+```
+
+A window opens with the controls on the left and six views on the right.
+
+| Control | What it does |
+|---|---|
+| Disturbance case | Healthy, paper cases 1-4, or *Custom rotors* (tick any of R1-R4) |
+| Tape thrust loss | 0-60 % thrust loss on each taped rotor (paper default 12 %) |
+| Controllers | Compare PID vs FOPID side by side, or one at a time |
+| Gains | Paper Table 2, DE-retuned, or *Custom* (edit Kp, Ki, Kd, λ, μ yourself) |
+| Line length, animation speed | Task length (m) and playback speed (1x-40x) |
+| Run / Replay / Stop / Export | Simulate (a few seconds), replay the 3-D flight, stop it, or save every tab as PNG to `results/demo_exports/` |
+
+| View | Shows |
+|---|---|
+| Flight animation | 3-D drone(s) flying the line. PID orange, FOPID blue, taped propellers red, drone drawn 4x size |
+| Roll / pitch / yaw | Attitude against time (the paper's Figs. 10-13) |
+| Path & altitude | Top-view drift from the line, and height |
+| Metrics | Completion time next to the paper's Table 3, RMS/peak attitude, drift, IAE, stability |
+| Oustaloup filter | Bode plot of Eq. (3) against the ideal s^μ and s^-λ for the λ, μ you set |
+| Stability | Closed-loop poles at hover for each controller |
+
+A suggested sequence for showing it:
+
+1. Case 2, Table 2 gains, Compare: the paper's claim. FOPID finishes sooner with less drift.
+2. Case 4 with the same settings: two diagonal propellers. No difference, unlike the paper.
+3. Case 2, DE-retuned gains: tuned fairly, the gap closes.
+4. Custom: raise μ to 0.5 to give the FOPID real derivative action, or push the thrust loss to 40 % to see both controllers crash.
+
+## Running the full batch
 
 Requires MATLAB R2024b or newer and the Parallel Computing Toolbox (only for speed: replace
 `parfor` with `for` to run without it). No other toolbox is needed.
@@ -91,6 +125,7 @@ M = compute_metrics(o, P)
 
 | File | Purpose |
 |---|---|
+| `fopid_demo_app.m` | Interactive demo window (controls, 3-D animation, plots, metrics) |
 | `run_all.m` | Master script: validation, tuning, stability, 4 cases, Fig. 7 analogue, sweep, report |
 | `tello_params.m` | All parameters, tagged `[PAPER]` or `[EST]` |
 | `paper_cases.m` | Cases 1-4 and Table 2 gains |
